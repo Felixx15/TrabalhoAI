@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relações Transfronteiriças</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior:smooth; }
+body { background:#0f172a; color:#e2e8f0; line-height: 1.6; overflow-x: hidden; }
+
+/* ANIMAÇÕES ADICIONADAS */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* NAVEGAÇÃO */
+nav {
+    position:fixed;
+    top:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    padding:15px;
+    background:rgba(15, 23, 42, 0.75);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    z-index:1000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+nav a {
+    color:#cbd5e1;
+    text-decoration:none;
+    font-weight:500;
+    font-size: 0.95rem;
+    position:relative;
+    transition:0.3s;
+}
+nav a:hover { color:#38bdf8; }
+nav a::after {
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0%;
+    height:2px;
+    background:#38bdf8;
+    transition:0.3s;
+    border-radius: 2px;
+}
+nav a:hover::after { width:100%; }
+
+/* CABEÇALHO (HERO) */
+header {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(15,23,42,0.7), #0f172a), url('https://images.unsplash.com/photo-1526772662000-3f88f10405ff');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.hero-content { 
+    text-align:center; 
+    max-width:800px; 
+    padding: 0 20px; 
+    animation: fadeInUp 1s ease-in-out; 
+}
+.hero-content h1 { font-size:3.8rem; margin-bottom:15px; color: #fff; text-shadow: 0 4px 15px rgba(0,0,0,0.5); font-weight: 600; line-height: 1.2; }
+.hero-content p { font-size: 1.1rem; color: #94a3b8; margin-bottom:30px; }
+
+/* BOTÕES GERAIS */
+button {
+    margin:10px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor:pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+}
+button:hover { 
+    transform:translateY(-5px) scale(1.05); 
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.5); 
+}
+
+/* ESTATÍSTICAS */
+.stats { display:flex; justify-content:center; flex-wrap: wrap; gap:20px; margin-top:40px; }
+.stat { 
+    background:rgba(255,255,255,0.03); 
+    backdrop-filter: blur(5px);
+    padding:20px 30px; 
+    border-radius:15px; 
+    border: 1px solid rgba(255,255,255,0.05);
+    min-width: 180px;
+    transition: 0.3s;
+}
+.stat:hover { background: rgba(255,255,255,0.08); transform: translateY(-5px); }
+.stat h3 { color:#38bdf8; font-size: 1.5rem; margin-bottom: 5px; }
+.stat p { color: #cbd5e1; font-size: 0.9rem; margin: 0; }
+
+/* SECÇÕES GERAIS */
+section { padding:80px 20px; max-width:1000px; margin:auto; }
+h2 { margin-bottom:30px; font-size:2.2rem; color:#f8fafc; text-align: center; position: relative; }
+h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #38bdf8;
+    margin: 10px auto 0;
+    border-radius: 3px;
+}
+
+/* CARTÕES */
+.card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.card {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    padding:25px;
+    border-radius:15px;
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor:pointer;
+    transition:all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    text-align: center;
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.card:hover { 
+    transform:translateY(-8px); 
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    color: #38bdf8;
+}
+.card.full-width { grid-column: 1 / -1; }
+
+/* TIMELINE */
+.timeline { border-left:4px solid #38bdf8; padding-left:30px; margin-left: 20px; position: relative; }
+.timeline div { 
+    position: relative; 
+    margin-bottom:30px; 
+    background: #1e293b; 
+    padding: 20px; 
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+.timeline div:hover { transform: translateX(10px); border-color: #38bdf8; }
+.timeline div::before {
+    content: '';
+    position: absolute;
+    left: -41px;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    background: #0f172a;
+    border: 4px solid #38bdf8;
+    border-radius: 50%;
+}
+.timeline strong { 
+    color: #38bdf8; 
+    font-size: 1.1rem; 
+    display: inline-block; 
+    margin-bottom: 8px; 
+    background: rgba(56, 189, 248, 0.1);
+    padding: 2px 10px;
+    border-radius: 5px;
+}
+
+/* GRUPO */
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:15px; }
+.aluno { 
+    background:#1e293b; 
+    padding:15px; 
+    border-radius:12px; 
+    text-align:center; 
+    cursor:default; 
+    transition:all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.03);
+    font-weight: 500;
+}
+.aluno:hover { background:#38bdf8; color:#0f172a; font-weight: 600; transform: scale(1.1); }
+
+/* MODAL */
+.modal {
+    position:fixed;
+    top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal.active { display: flex; opacity: 1; }
+.modal-content {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    padding:35px;
+    border-radius:20px;
+    max-width:550px;
+    width: 90%;
+    text-align:center;
+    border:1px solid rgba(56, 189, 248, 0.2);
+    transform: translateY(-20px);
+    transition: transform 0.3s ease;
+}
+.modal.active .modal-content { transform: translateY(0); }
+
+footer { text-align:center; padding:25px; background:#020617; color: #64748b; font-size: 0.9rem; }
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#conteudo">Conteúdo</a>
+    <a href="#timeline">Linha do Tempo</a>
+    <a href="#conclusao">Conclusão</a>
+    <a href="#Grupo">Grupo</a>
+</nav>
+
+<header>
+    <div class="hero-content">
+        <h1>Relações Transfronteiriças</h1>
+        <p>A cooperação entre Portugal e Espanha que transforma fronteiras em pontes de desenvolvimento.</p>
+
+        <div class="hero-buttons">
+            <button onclick="document.getElementById('sobre').scrollIntoView()">Começar Aula</button>
+            <button style="background: transparent; border: 2px solid #38bdf8; color: #38bdf8; box-shadow: none;" onclick="document.getElementById('conteudo').scrollIntoView()">Ver Conteúdo</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat"><h3>1297</h3><p>Tratado de Alcanizes</p></div>
+            <div class="stat"><h3>1214 km</h3><p>Fronteira (A Raia)</p></div>
+            <div class="stat"><h3>Schengen</h3><p>Livre Circulação</p></div>
+        </div>
+    </div>
+</header>
+
+<section id="sobre" class="reveal">
+    <h2>Introdução</h2>
+    <div class="card card-container" onclick="openModal('Introdução')">
+        <div class="card full-width">Clica para saber mais sobre o que são as Relações Transfronteiriças</div>
+    </div>
+</section>
+
+<section id="conteudo" class="reveal">
+    <h2>Conteúdo Principal</h2>
+    <div class="card-container">
+        <div class="card" onclick="openModal('Tipos')" style="border: 1px solid #38bdf8;">Tipos de Relações</div>
+        <div class="card" onclick="openModal('Vantagens')" style="border: 1px solid #38bdf8;">Vantagens</div>
+        <div class="card" onclick="openModal('Desvantagens')" style="border: 1px solid #38bdf8;">Desvantagens</div>
+        <div class="card" onclick="openModal('Exemplo')" style="border: 1px solid #38bdf8;">Exemplos Práticos</div>
+        <div class="card" onclick="openModal('Schengen')" style="border: 1px solid #38bdf8;">Acordo de Schengen</div>
+        <div class="card" onclick="openModal('INTERREG')" style="border: 1px solid #38bdf8;">Programa INTERREG</div>
+    </div>
+</section>
+
+<section id="timeline" class="reveal">
+    <h2>Evolução das Relações na "Raia"</h2>
+    <div class="timeline">
+        <div>
+            <strong>1297 - Tratado de Alcanizes</strong><br>
+            Definição dos limites entre Portugal e Castela. Uma das fronteiras mais estáveis do mundo.
+        </div>
+        <div>
+            <strong>Séc. XVIII e XIX - Fronteira Militar</strong><br>
+            Fase de fortificações defensivas. A fronteira servia para vigilância e proteção mútua.
+        </div>
+        <div>
+            <strong>1986 - Adesão à CEE</strong><br>
+            Entrada conjunta na União Europeia, iniciando a cooperação política e económica moderna.
+        </div>
+        <div>
+            <strong>1990 - Programa INTERREG</strong><br>
+            Fundos europeus para financiar projetos de infraestrutura e ligação entre regiões vizinhas.
+        </div>
+        <div>
+            <strong>1995 - Acordo de Schengen</strong><br>
+            Fim dos controlos físicos. Liberdade total de circulação para pessoas e mercadorias.
+        </div>
+        <div>
+            <strong>2008 - Eurocidades</strong><br>
+            Modelos como Chaves-Verín, onde cidades vizinhas partilham serviços e cultura.
+        </div>
+        <div>
+            <strong>Hoje - Sustentabilidade</strong><br>
+            Gestão comum de recursos naturais e combate à desertificação do interior.
+        </div>
+    </div>
+</section>
+
+<section id="conclusao" class="reveal">
+    <h2>Conclusão</h2>
+    <div class="card-container">
+        <div class="card full-width" onclick="openModal('Conclusão')">
+            Clica aqui para ler a nossa conclusão final
+        </div>
+    </div>
+</section>
+
+<section id="Grupo" class="reveal">
+    <h2>Elements do Grupo</h2>
+    <div class="grid">
+        <div class="aluno">Martim Félix</div>
+        <div class="aluno">Miguel Neves</div>
+        <div class="aluno">Rayssa Conceição</div>
+        <div class="aluno">Tomás Adivinha</div>
+        <div class="aluno">Rafael Pato</div>
+        <div class="aluno">Bruna Silva</div>
+        <div class="aluno">Júlia Silva</div>
+    </div>
+</section>
+
+<footer>© 2026 Trabalho De Área de Integração - Relações Transfronteiriças</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <button class="modal-close" onclick="closeModal()" style="margin-top:20px">Fechar</button>
+    </div>
+</div>
+
+<script>
+// FUNÇÃO DE REVELAÇÃO NO SCROLL
+function reveal() {
+    var reveals = document.querySelectorAll(".reveal");
+    for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+        }
+    }
+}
+window.addEventListener("scroll", reveal);
+
+function openModal(title){
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+
+    modalTitle.innerText = title;
+
+    const conteudos = {
+        'Introdução': 'As relações transfronteiriças correspondem à interação entre regiões de países diferentes que partilham uma fronteira. Estas relações promovem o desenvolvimento económico, social e cultural, permitindo a circulação de pessoas, bens e serviços. Tornaram-se mais fortes com a União Europeia.',
+        'Tipos': 'As Relações Transfronteiriças são ligações entre países que envolvem a troca de bens, pessoas e culturas. Podem ser económicas, políticas, culturais, sociais, ambientais ou científicas',
+        'Vantagens': 'As relações transfronteiriças têm várias vantagens. Ajudam no crescimento económico, promovem a cooperação entre países e facilitam acordos internacionais.',
+        'Desvantagens': 'As Relações Transfronteiriças também podem ter desvantagens, como dependência económica, desigualdades e conflitos culturais ou políticos..',
+        'Exemplo': 'Exemplos incluem exportações portuguesas, programas Erasmus e migração de trabalhadores entre países.',
+        'Schengen': '<div style="width:100%; min-height:250px; background: rgba(255,255,255,0.05); border-radius:15px; display:flex; align-items:center; justify-content:center; border: 2px dashed #38bdf8; margin-top:10px;"><img src="espaço-schengen-01-nacionalidade-portuguesa.jpg" alt="Espaço Schengen" style="max-width:100%; border-radius:10px;"></div>',
+        'Conclusão': 'As relações transfronteiriças são essenciais no mundo atual, pois promovem a cooperação entre países e o desenvolvimento global. Apesar de algumas desvantagens, os seus benefícios contribuem para uma sociedade mais conectada e desenvolvida.',
+        'INTERREG': 'O INTERREG é o programa da União Europeia para a cooperação regional. Serve para financiar projetos onde regiões de países diferentes trabalham em conjunto para resolver problemas comuns — como o desenvolvimento económico, a inovação ou a proteção do ambiente. Resumindo: é o financiamento europeu a apagar fronteiras e a transformar vizinhos em parceiros.'
+    };
+
+    modalText.innerHTML = conteudos[title];
+    modal.style.display = 'flex';
+    setTimeout(() => modal.classList.add('active'), 10);
+}
+
+function closeModal(){
+    const modal = document.getElementById('modal');
+    modal.classList.remove('active');
+    setTimeout(() => modal.style.display='none', 300);
+}
+
+window.onclick = function(event) {
+    if (event.target == document.getElementById('modal')) closeModal();
+}
+
+// Inicializa a revelação caso o utilizador já esteja a meio da página
+reveal();
+</script>
+
+</body>
+</html>
